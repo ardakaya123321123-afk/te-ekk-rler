@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eslem'e Özel... 🌹</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffe5ec, #ffb3c6);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #4a0e17;
+        }
+
+        /* Arka plandaki gül yaprağı animasyonu */
+        .petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .petal {
+            position: absolute;
+            background-color: #ff4d6d;
+            border-radius: 150px 0 150px 150px;
+            opacity: 0.7;
+            animation: fade 6s infinite linear, fly 10s infinite linear;
+        }
+
+        /* Ana Kart */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(223, 73, 110, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            z-index: 2;
+            border: 2px solid #ff85a1;
+            transform: scale(0.9);
+            animation: popup 1s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        h1 {
+            color: #ff124f;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-family: 'Georgia', serif;
+        }
+
+        .rose-icon {
+            font-size: 50px;
+            animation: heartbeat 1.4s infinite;
+            margin: 15px 0;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* Fotoğraf Alanı */
+        .photo-frame {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid #ff4d6d;
+            margin: 0 auto 20px auto;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Buton */
+        .btn {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transition: 0.3s transform, 0.3s box-shadow;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.6);
+        }
+
+        /* Gizli Mektup Alanı */
+        #secret-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff0f3;
+            border-left: 4px solid #ff4d6d;
+            border-radius: 5px;
+            font-style: italic;
+            animation: fadeIn 1s forwards;
+        }
+
+        /* Animasyonlar */
+        @keyframes popup {
+            to { transform: scale(1); }
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.1); }
+            40% { transform: scale(1); }
+            60% { transform: scale(1.15); }
+            80% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(-10%) translateX(0) rotate(0deg); }
+            100% { transform: translateY(110vh) translateX(100px) rotate(360deg); }
+        }
+
+        @keyframes fade {
+            0%, 100% { opacity: 0; }
+            10%, 90% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="petals-container" id="petals"></div>
+
+    <div class="card">
+        <!-- İsterseniz buraya ikinizin güzel bir fotoğrafını koyabilirsin reis -->
+        <div class="photo-frame">
+            <!-- Örnek olarak tatlı bir anime/avatar görseli koydum, kendi fotoğrafınızın linkini yapıştırabilirsin -->
+            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=500" alt="Aşk">
+        </div>
+
+        <h1>Eslem'e... 🌹</h1>
+        
+        <p>Farklı dershanelerde, farklı sınıflarda olsak da... Benim kalbimin adresi hala aynı. Dershane bitti ama bizim hikayemiz yeni başlıyor.</p>
+        
+        <div class="rose-icon">🌹❤️🌹</div>
+
+        <button class="btn" onclick="showSecret()">Sana Bir Sır Vereyim mi?</button>
+
+        <div id="secret-message">
+            Seni çok seviyorum. Mesafeler ya da farklı yollar bizim birbirimize olan sevgimizi değiştiremez. İyi ki varsın! 
+        </div>
+    </div>
+
+    <script>
+        // Ekranda sürekli uçuşan gül yaprakları oluşturan kod
+        function createPetal() {
+            const container = document.getElementById('petals');
+            const petal = document.createElement('div');
+            
+            petal.classList.add('petal');
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.width = Math.random() * 15 + 10 + 'px';
+            petal.style.height = petal.style.width;
+            petal.style.animationDuration = Math.random() * 3 + 4 + 's'; // 4-7 saniye arası
+            
+            container.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 6000);
+        }
+
+        setInterval(createPetal, 300);
+
+        // Butona basınca gizli mesajı açan fonksiyon
+        function showSecret() {
+            const msg = document.getElementById('secret-message');
+            const btn = document.querySelector('.btn');
+            if(msg.style.display === 'block') {
+                msg.style.display = 'none';
+                btn.innerText = "Sana Bir Sır Vereyim mi?";
+            } else {
+                msg.style.display = 'block';
+                btn.innerText = "Kapat 💖";
+            }
+        }
+    </script>
+</body>
+</html>
